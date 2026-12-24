@@ -1,6 +1,7 @@
 
 import pytest
 from fastapi.testclient import TestClient
+from unittest.mock import patch
 
 from app.main import app
 
@@ -28,10 +29,10 @@ def client(tmp_path, monkeypatch):
                 "inference_latency_ms": 5.0,
             }
 
-    with TestClient(app) as test_client:
-        # Override the real predictor after FastAPI lifespan startup
-        app.state.predictor = MockPredictor()
-        yield test_client
+    # Mock predictor BEFORE FastAPI startup
+    with patch("app.main.TicketPredictor", MockPredictor):
+        with TestClient(app) as test_client:
+            yield test_client
 
 
 def test_health_endpoint(client):
