@@ -38,6 +38,7 @@ jobs:
       - name: Run Evidently monitoring
         run: |
           python -m src.monitor
+      # Monitoring configuration
 
       - name: Add monitoring summary
         if: always()
