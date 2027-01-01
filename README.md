@@ -82,3 +82,23 @@ https://github.com/gantipraneela-cell/TicketRouter
 ## Conclusion
 
 TicketRouter demonstrates how Machine Learning and MLOps practices can be combined to build, deploy, test, and monitor an intelligent customer support ticket routing application.
+
+## CI Troubleshooting and Resolution
+
+During GitHub Actions CI setup, two issues were identified and resolved.
+
+### Issue 1: Missing HTTPX dependency
+
+**Root cause:** Starlette TestClient requires HTTPX, but HTTPX was not installed in the GitHub Actions environment.
+
+**Solution:** Added an explicit HTTPX installation step to the CI workflow.
+
+### Issue 2: API test fixture initialization
+
+**Root cause:** The FastAPI application lifespan initializes the predictor during startup, overwriting a mock predictor assigned before TestClient startup.
+
+**Solution:** Updated the test fixture to assign the mock predictor after the TestClient has started.
+
+### Final Result
+
+After applying these fixes, the GitHub Actions CI workflow completed successfully, with backend tests and frontend validation passing.
